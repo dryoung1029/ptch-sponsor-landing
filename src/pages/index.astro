@@ -287,11 +287,13 @@ const hasCalendly = !site.calendlyUrl.includes("YOUR-LINK-HERE");
     <section class="py-20 md:py-28 bg-cream">
       <div class="max-w-6xl mx-auto px-6 md:px-12">
         <div class="text-center mb-12">
-          <span class="text-rust text-xs font-semibold tracking-widest uppercase">Honest Disqualification</span>
+          <span class="text-rust text-xs font-semibold tracking-widest uppercase">Honest Fit</span>
           <h2 class="serif text-4xl md:text-5xl font-bold text-navy mt-3 mb-5 leading-tight">
             Who this is for.
           </h2>
-          <p class="text-slate text-lg max-w-2xl mx-auto">We don't take every sponsor. The ones we turn down make the ones we accept more valuable.</p>
+          <p class="text-slate text-lg max-w-2xl mx-auto">
+            The brands below are our <strong class="text-navy">ideal fit</strong> — but we're not rigid about it. If you think we could work, reach out. The "won't work with" list is where we draw actual lines.
+          </p>
         </div>
 
         <div class="grid md:grid-cols-2 gap-6 md:gap-8">
@@ -299,22 +301,23 @@ const hasCalendly = !site.calendlyUrl.includes("YOUR-LINK-HERE");
           <div class="bg-white p-8 md:p-10 rounded-lg border-t-4 border-sky">
             <div class="flex items-center gap-3 mb-5">
               <div class="w-8 h-8 rounded-full bg-sky/20 text-sky flex items-center justify-center font-bold">✓</div>
-              <h3 class="serif text-2xl font-bold text-navy">You're a good fit if…</h3>
+              <h3 class="serif text-2xl font-bold text-navy">Especially good fits</h3>
             </div>
             <ul class="space-y-4 text-ink">
-              <li class="flex gap-3"><span class="text-sky font-bold">·</span><span>You sell a premium service or product in the <strong>Willamette Valley</strong> — dental, financial advising, real estate, wellness studios, hospitality, local retail.</span></li>
-              <li class="flex gap-3"><span class="text-sky font-bold">·</span><span>You're an <strong>evidence-based health or wellness brand</strong> — supplements with real clinical trials, medical devices, clinician-led services, women's midlife health.</span></li>
-              <li class="flex gap-3"><span class="text-sky font-bold">·</span><span>Your product benefits from <strong>explanation and trust</strong>, not price competition.</span></li>
-              <li class="flex gap-3"><span class="text-sky font-bold">·</span><span>You're thinking about this as a <strong>6-12 month relationship</strong>, not a one-off ad placement.</span></li>
-              <li class="flex gap-3"><span class="text-sky font-bold">·</span><span>You believe in <strong>long-form, trust-based marketing</strong> over impression-counting.</span></li>
+              <li class="flex gap-3"><span class="text-sky font-bold">·</span><span>A premium product or service in the <strong>Willamette Valley</strong> — dental, financial advising, real estate, wellness studios, hospitality, local retail.</span></li>
+              <li class="flex gap-3"><span class="text-sky font-bold">·</span><span>An <strong>evidence-based health or wellness brand</strong> — supplements with real clinical trials, medical devices, clinician-led services, women's midlife health.</span></li>
+              <li class="flex gap-3"><span class="text-sky font-bold">·</span><span>A product that benefits from <strong>explanation and trust</strong>, not price competition.</span></li>
+              <li class="flex gap-3"><span class="text-sky font-bold">·</span><span>Thinking about this as a <strong>6-12 month relationship</strong>, not a one-off ad placement.</span></li>
+              <li class="flex gap-3"><span class="text-sky font-bold">·</span><span>Believes in <strong>long-form, trust-based marketing</strong> over impression-counting.</span></li>
             </ul>
+            <p class="text-slate text-sm italic mt-6 pt-5 border-t border-mist">Don't check every box? <strong class="text-navy not-italic">Reach out anyway.</strong> These are tendencies, not requirements. If your product is honest and serves our audience, geography and vertical are flexible.</p>
           </div>
 
           <!-- BAD FIT -->
           <div class="bg-white p-8 md:p-10 rounded-lg border-t-4 border-rust">
             <div class="flex items-center gap-3 mb-5">
               <div class="w-8 h-8 rounded-full bg-rust/20 text-rust flex items-center justify-center font-bold">✕</div>
-              <h3 class="serif text-2xl font-bold text-navy">We won't work with…</h3>
+              <h3 class="serif text-2xl font-bold text-navy">Hard no's</h3>
             </div>
             <ul class="space-y-4 text-ink">
               <li class="flex gap-3"><span class="text-rust font-bold">·</span><span>Supplement brands making <strong>therapeutic claims</strong> without evidence or third-party testing.</span></li>
@@ -323,6 +326,7 @@ const hasCalendly = !site.calendlyUrl.includes("YOUR-LINK-HERE");
               <li class="flex gap-3"><span class="text-rust font-bold">·</span><span>Wellness fads, detox protocols, or anything positioned as a "cure."</span></li>
               <li class="flex gap-3"><span class="text-rust font-bold">·</span><span>Anyone expecting us to read <strong>a script we don't believe</strong>. We reserve editorial control on every ad.</span></li>
             </ul>
+            <p class="text-slate text-sm italic mt-6 pt-5 border-t border-mist">These are firm. They protect our audience's trust, which is the whole point.</p>
           </div>
         </div>
       </div>
@@ -355,8 +359,6 @@ const hasCalendly = !site.calendlyUrl.includes("YOUR-LINK-HERE");
               <li class="flex gap-2"><span class="text-slate font-bold mt-1">•</span>Promo-code tracking</li>
             </ul>
           </div>
-
-          <!-- Growth - highlighted as MOST POPULAR -->
           <div class="bg-sky rounded-lg p-7 border-t-4 border-sky text-white flex flex-col relative shadow-xl md:-mt-2">
             <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-rust text-white px-4 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase whitespace-nowrap">★ Most Popular</div>
             <div class="text-xs font-semibold tracking-widest uppercase opacity-90 mb-2">Growth</div>
@@ -364,11 +366,10 @@ const hasCalendly = !site.calendlyUrl.includes("YOUR-LINK-HERE");
             <div class="text-sky-light text-sm italic mb-5">/ month</div>
             <div class="w-12 h-[2px] bg-white/40 mb-5"></div>
             <ul class="space-y-3 text-sm flex-grow">
-              <li class="flex gap-2"><span class="font-bold mt-1">•</span>4× pre + mid host-reads</li>
+              <li class="flex gap-2"><span class="font-bold mt-1">•</span>4× pre-roll host-reads</li>
               <li class="flex gap-2"><span class="font-bold mt-1">•</span>Website sponsor listing</li>
-              <li class="flex gap-2"><span class="font-bold mt-1">•</span>1× TikTok or Instagram post</li>
-              <li class="flex gap-2"><span class="font-bold mt-1">•</span>@bodyofhealth shoutout</li>
-              <li class="flex gap-2"><span class="font-bold mt-1">•</span>Monthly reporting</li>
+              <li class="flex gap-2"><span class="font-bold mt-1">•</span>1× boosted post from @ptchpodcast (TikTok + Instagram)</li>
+              <li class="flex gap-2"><span class="font-bold mt-1">•</span>Monthly performance report</li>
             </ul>
           </div>
 
@@ -379,9 +380,9 @@ const hasCalendly = !site.calendlyUrl.includes("YOUR-LINK-HERE");
             <div class="text-slate text-sm italic mb-5">/ month</div>
             <div class="w-12 h-[2px] bg-mist mb-5"></div>
             <ul class="space-y-3 text-sm text-ink flex-grow">
-              <li class="flex gap-2"><span class="text-rust font-bold mt-1">•</span>Full episode sponsorship</li>
-              <li class="flex gap-2"><span class="text-rust font-bold mt-1">•</span>2× social posts</li>
-              <li class="flex gap-2"><span class="text-rust font-bold mt-1">•</span>Dedicated TikTok review</li>
+              <li class="flex gap-2"><span class="text-rust font-bold mt-1">•</span>4× pre-roll + mid-roll host-reads</li>
+              <li class="flex gap-2"><span class="text-rust font-bold mt-1">•</span>Website sponsor listing</li>
+              <li class="flex gap-2"><span class="text-rust font-bold mt-1">•</span>2× boosted posts from @ptchpodcast (TikTok + Instagram)</li>
               <li class="flex gap-2"><span class="text-rust font-bold mt-1">•</span>Blog / show-notes feature</li>
               <li class="flex gap-2"><span class="text-rust font-bold mt-1">•</span>Quarterly strategy call</li>
             </ul>
