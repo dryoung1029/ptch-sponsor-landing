@@ -16,18 +16,19 @@ Three placeholder values to swap out. All three live at the top of `src/pages/in
 const site = {
   calendlyUrl: "https://savvycal.com/ptchpodcast",  // ✓ already set
   contactEmail: "sponsors@ptchpodcast.com",         // ✓ already set
-  formspreeEndpoint: "https://formspree.io/f/YOUR-FORM-ID", // ← needs real Form ID
+  web3formsKey: "8f66c91b-a016-4b31-9562-c970533415c1", // ✓ already set
+  siteUrl: "https://sponsors.ptchpodcast.com",      // ✓ already set
   mediaKitUrl: "/media-kit/PTCH-MediaKit-2026.pptx", // ✓ already set
 };
 ```
 
 ### Action items before deploy
 
-1. **Create a Formspree account** (free at formspree.io). Create a form called "Media Kit Downloads". Copy the form endpoint (looks like `https://formspree.io/f/abc123xyz`). Paste it over the `YOUR-FORM-ID` placeholder.
+1. **Verify the email forwarding for `sponsors@ptchpodcast.com`** if not done already — either as a Google Workspace group alias or a forward from your domain registrar. Web3Forms will send media-kit lead emails to the email you used when generating your access key; verify that address is monitored.
 
-2. **Add `sponsors.ptchpodcast.com` to your SavvyCal Embed Allowlist.** In SavvyCal → Settings → Embeds → Allowlist → add `sponsors.ptchpodcast.com`. Without this, the inline scheduler won't render (the fallback button will still work, but the inline embed is the conversion-critical one).
+2. **(Optional but recommended) Customize the Web3Forms email routing.** By default, Web3Forms sends notifications to the email you signed up with. If you want them to go to `sponsors@ptchpodcast.com` instead, log into your Web3Forms account and change the notification email.
 
-3. **Set up the email forwarding for `sponsors@ptchpodcast.com`** if not done already — either as a Google Workspace group alias or a forward from your domain registrar.
+3. **Verify your SavvyCal link slug is correct.** The embed uses `link: 'ptchpodcast'` — this assumes your SavvyCal account is `savvycal.com/ptchpodcast` and the scheduler picks your default event type. If you want a specific event type (e.g., "Sponsor Discovery Call"), you can change the link to `ptchpodcast/sponsor-discovery` or whatever slug SavvyCal generated for that event.
 
 ---
 
@@ -146,9 +147,9 @@ Schema.org `PodcastSeries` structured data is embedded in the page head for Goog
 
 The site is dead simple by design — one HTML page, no database, no backend, no user accounts. The most likely failure modes:
 
-1. **SavvyCal embed blank** — check SavvyCal's embed allowlist (Settings → Embeds)
+1. **SavvyCal embed blank or showing error** — open your browser's developer console (F12 → Console tab) and look for SavvyCal-related errors. Common issue: wrong link slug. The embed expects just the path portion ("ptchpodcast" or "ptchpodcast/discovery"), not the full URL. Edit `src/pages/index.astro`, find `SavvyCal('inline'` and adjust the `link:` value.
 2. **Media kit 404** — make sure `public/media-kit/PTCH-MediaKit-2026.pptx` actually exists and is committed to GitHub
-3. **Formspree not sending emails** — check the form's dashboard at formspree.io; verify the email address on the form is correct and you've confirmed it
+3. **Web3Forms not sending emails** — log into your Web3Forms dashboard, verify your access key is active, check notification email address is set correctly, and check spam folder
 4. **Deploy failing** — check Vercel's deploy logs. Build should succeed with `npm install && npm run build`
 
 ---
