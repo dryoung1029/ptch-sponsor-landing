@@ -10,6 +10,13 @@ const site = {
   web3formsKey: "8f66c91b-a016-4b31-9562-c970533415c1", // Web3Forms access key
   siteUrl: "https://sponsors.ptchpodcast.com",
   mediaKitUrl: "/media-kit/PTCH-MediaKit-2026.pptx",
+  // TODO: Replace these three with actual YouTube or Spotify episode URLs.
+  // Default points to the main podcast site so links always work.
+  episodeUrls: {
+    cardioVsWeights: "https://ptchpodcast.com",  // Ep 53 - Cardio vs Weight Lifting
+    exerciseSnacks:  "https://ptchpodcast.com",  // Ep 52 - Exercise Snacks
+    pelvicFloor:     "https://ptchpodcast.com",  // Ep 26 - Pelvic Floor Therapy with Dr. Kerry Boysen
+  },
 };
 
 const hasCalendly = !site.calendlyUrl.includes("YOUR-LINK-HERE");
@@ -255,21 +262,42 @@ const hasCalendly = !site.calendlyUrl.includes("YOUR-LINK-HERE");
         </div>
 
         <div class="grid md:grid-cols-3 gap-6 mb-10">
-          <div>
-            <img src="/thumbnails/ep53.png" alt="Cardio vs Weight Lifting" class="w-full rounded-md" />
-            <div class="mt-3 font-semibold text-navy">Cardio vs Weight Lifting</div>
+          <a href={site.episodeUrls.cardioVsWeights} target="_blank" rel="noopener" class="block group cursor-pointer transition-transform duration-200 hover:-translate-y-1">
+            <div class="relative overflow-hidden rounded-md shadow-md group-hover:shadow-xl transition-shadow">
+              <img src="/thumbnails/ep53.png" alt="Cardio vs Weight Lifting" class="w-full group-hover:scale-[1.02] transition-transform duration-300" />
+              <div class="absolute inset-0 bg-navy/0 group-hover:bg-navy/20 transition-colors flex items-center justify-center">
+                <div class="opacity-0 group-hover:opacity-100 transition-opacity bg-white text-navy rounded-full w-14 h-14 flex items-center justify-center shadow-lg">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M6 4l10 6-10 6V4z"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 font-semibold text-navy group-hover:text-rust transition-colors">Cardio vs Weight Lifting</div>
             <div class="text-xs text-rust font-semibold tracking-wider mt-1">EP 53 · JAN 2026</div>
-          </div>
-          <div>
-            <img src="/thumbnails/ep52.png" alt="Exercise Snacks" class="w-full rounded-md" />
-            <div class="mt-3 font-semibold text-navy">Exercise Snacks</div>
+          </a>
+          <a href={site.episodeUrls.exerciseSnacks} target="_blank" rel="noopener" class="block group cursor-pointer transition-transform duration-200 hover:-translate-y-1">
+            <div class="relative overflow-hidden rounded-md shadow-md group-hover:shadow-xl transition-shadow">
+              <img src="/thumbnails/ep52.png" alt="Exercise Snacks" class="w-full group-hover:scale-[1.02] transition-transform duration-300" />
+              <div class="absolute inset-0 bg-navy/0 group-hover:bg-navy/20 transition-colors flex items-center justify-center">
+                <div class="opacity-0 group-hover:opacity-100 transition-opacity bg-white text-navy rounded-full w-14 h-14 flex items-center justify-center shadow-lg">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M6 4l10 6-10 6V4z"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 font-semibold text-navy group-hover:text-rust transition-colors">Exercise Snacks</div>
             <div class="text-xs text-rust font-semibold tracking-wider mt-1">EP 52 · MAR 2026</div>
-          </div>
-          <div>
-            <img src="/thumbnails/ep26.png" alt="Pelvic Floor Therapy" class="w-full rounded-md" />
-            <div class="mt-3 font-semibold text-navy">Pelvic Floor Therapy with Dr. Kerry Boysen</div>
+          </a>
+          <a href={site.episodeUrls.pelvicFloor} target="_blank" rel="noopener" class="block group cursor-pointer transition-transform duration-200 hover:-translate-y-1">
+            <div class="relative overflow-hidden rounded-md shadow-md group-hover:shadow-xl transition-shadow">
+              <img src="/thumbnails/ep26.png" alt="Pelvic Floor Therapy with Dr. Kerry Boysen" class="w-full group-hover:scale-[1.02] transition-transform duration-300" />
+              <div class="absolute inset-0 bg-navy/0 group-hover:bg-navy/20 transition-colors flex items-center justify-center">
+                <div class="opacity-0 group-hover:opacity-100 transition-opacity bg-white text-navy rounded-full w-14 h-14 flex items-center justify-center shadow-lg">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M6 4l10 6-10 6V4z"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 font-semibold text-navy group-hover:text-rust transition-colors">Pelvic Floor Therapy with Dr. Kerry Boysen</div>
             <div class="text-xs text-rust font-semibold tracking-wider mt-1">EP 26 · OCT 2025 · 25 UNIQUE LISTENERS</div>
-          </div>
+          </a>
         </div>
 
         <div class="bg-cream border-l-4 border-sky p-6 md:p-8 rounded-r-lg">
