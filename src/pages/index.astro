@@ -1,0 +1,637 @@
+---
+import '../styles/global.css';
+
+// ============================================================================
+// EDITABLE CONFIG - Change these values to update the site.
+// ============================================================================
+const site = {
+  calendlyUrl: "https://savvycal.com/ptchpodcast", // SavvyCal booking link
+  contactEmail: "sponsors@ptchpodcast.com",
+  formspreeEndpoint: "https://formspree.io/f/YOUR-FORM-ID", // TODO: Replace after creating Formspree form
+  mediaKitUrl: "/media-kit/PTCH-MediaKit-2026.pptx",
+};
+
+const hasCalendly = !site.calendlyUrl.includes("YOUR-LINK-HERE");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <title>Sponsor The PTCH Podcast — Evidence-based health conversations from two clinicians</title>
+    <meta name="description" content="The PTCH Podcast reaches an engaged Willamette Valley audience with a 70.7% completion rate. Hosted by a chiropractor and physical therapist. Book a 30-minute discovery call." />
+    <meta property="og:title" content="Sponsor The PTCH Podcast" />
+    <meta property="og:description" content="Evidence-based health conversations from two clinicians. 95% US listeners. 70.7% completion rate. Willamette Valley dominant." />
+    <meta property="og:image" content="/hosts.png" />
+    <meta property="og:url" content="https://sponsors.ptchpodcast.com" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Schema.org structured data for SEO -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "PodcastSeries",
+      "name": "The PTCH Podcast",
+      "url": "https://ptchpodcast.com",
+      "description": "Evidence-based health and performance conversations hosted by Dr. Jason Young, DC and Dr. Kathy Lynch, DPT.",
+      "author": [
+        { "@type": "Person", "name": "Jason Young, DC" },
+        { "@type": "Person", "name": "Kathy Lynch, DPT" }
+      ]
+    })} />
+  </head>
+  <body>
+
+    <!-- ==================================================================== -->
+    <!-- NAV BAR - minimal, stays out of the way -->
+    <!-- ==================================================================== -->
+    <nav class="absolute top-0 left-0 right-0 z-10 px-6 md:px-12 py-6 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3">
+        <img src="/logo.png" alt="PTCH Podcast" class="h-12 w-12" />
+        <span class="text-sky-light font-semibold tracking-wide hidden md:block">PTCH SPONSORSHIPS</span>
+      </a>
+      <a href="#book" class="hidden md:inline-block bg-sky text-navy-dark px-5 py-2.5 rounded-md font-semibold text-sm hover:bg-white transition-colors">
+        Book a Discovery Call
+      </a>
+    </nav>
+
+    <!-- ==================================================================== -->
+    <!-- HERO - above the fold. Faces. Credentials. Primary CTA. -->
+    <!-- ==================================================================== -->
+    <section class="relative bg-navy text-white overflow-hidden pt-28 pb-20 md:pt-32 md:pb-24">
+      <!-- Decorative glow -->
+      <div class="absolute right-0 top-0 w-[600px] h-[600px] bg-sky opacity-10 rounded-full blur-3xl -translate-y-1/3 translate-x-1/3"></div>
+
+      <div class="relative max-w-7xl mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-12 items-center">
+        <div class="animate-fade-in-up">
+          <!-- Eyebrow -->
+          <div class="flex items-center gap-2 mb-5">
+            <div class="w-10 h-[2px] bg-rust"></div>
+            <span class="text-sky text-xs font-semibold tracking-widest uppercase">For Brands & Businesses</span>
+          </div>
+
+          <!-- Big tagline -->
+          <h1 class="serif text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-4">
+            Science,<br/>
+            <span class="italic text-sky font-normal">with a smirk.</span>
+          </h1>
+
+          <p class="text-sky-light text-lg md:text-xl leading-relaxed mb-8 max-w-xl">
+            A chiropractor and a physical therapist walk through the evidence — one honest episode at a time. <strong class="text-white">Your sponsorship rides shotgun.</strong>
+          </p>
+
+          <!-- Primary CTA + secondary link -->
+          <div class="flex flex-col sm:flex-row items-start gap-4 mb-10">
+            <a href="#book" class="inline-block bg-sky text-navy-dark px-7 py-4 rounded-md font-bold hover:bg-white transition-colors text-center w-full sm:w-auto">
+              Book a 30-min Discovery Call →
+            </a>
+            <a href="#media-kit" class="inline-block text-sky-light hover:text-white py-4 underline underline-offset-4 text-sm transition-colors">
+              or download the media kit first
+            </a>
+          </div>
+
+          <!-- Three headline stats -->
+          <div class="grid grid-cols-3 gap-6 pt-8 border-t border-navy-dark/50 max-w-md">
+            <div>
+              <div class="serif text-3xl md:text-4xl font-bold text-sky">95%</div>
+              <div class="text-xs text-sky-light/70 font-semibold tracking-wider uppercase mt-1">US Listeners</div>
+            </div>
+            <div>
+              <div class="serif text-3xl md:text-4xl font-bold text-sky">70.7%</div>
+              <div class="text-xs text-sky-light/70 font-semibold tracking-wider uppercase mt-1">Completion</div>
+            </div>
+            <div>
+              <div class="serif text-3xl md:text-4xl font-bold text-sky">13.6×</div>
+              <div class="text-xs text-sky-light/70 font-semibold tracking-wider uppercase mt-1">YoY Growth</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hosts photo -->
+        <div class="hidden md:block">
+          <img src="/hosts.png" alt="Dr. Jason Young and Dr. Kathy Lynch" class="w-full max-w-lg mx-auto" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- CREDIBILITY BAR - immediate trust signal. Clinicians, not influencers. -->
+    <!-- ==================================================================== -->
+    <section class="bg-white py-12 border-b border-mist">
+      <div class="max-w-6xl mx-auto px-6 md:px-12">
+        <p class="text-center text-slate text-xs font-semibold tracking-widest uppercase mb-8">Hosted by two licensed clinicians — not influencers</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 max-w-3xl mx-auto">
+          <div class="flex items-start gap-4">
+            <div class="shrink-0 w-12 h-12 rounded-full bg-navy text-white flex items-center justify-center serif font-bold text-lg">JY</div>
+            <div>
+              <div class="font-semibold text-navy">Dr. Jason Young, DC</div>
+              <div class="text-sm text-slate">Chiropractor · Educator · @bodyofhealth</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="shrink-0 w-12 h-12 rounded-full bg-rust text-white flex items-center justify-center serif font-bold text-lg">KL</div>
+            <div>
+              <div class="font-semibold text-navy">Dr. Kathy Lynch, DPT</div>
+              <div class="text-sm text-slate">Physical Therapist · Movement Specialist</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION: Small on purpose (handles the #1 objection head-on) -->
+    <!-- ==================================================================== -->
+    <section class="py-20 md:py-28 bg-cream">
+      <div class="max-w-5xl mx-auto px-6 md:px-12">
+        <span class="text-rust text-xs font-semibold tracking-widest uppercase">The Honest Version</span>
+        <h2 class="serif text-4xl md:text-5xl font-bold text-navy mt-3 mb-6 leading-tight">
+          We're small. On purpose.
+        </h2>
+        <div class="prose max-w-none text-ink text-lg leading-relaxed space-y-5">
+          <p>
+            PTCH isn't trying to be Huberman Lab. We're a <strong>Willamette Valley health podcast</strong> with a national tail — roughly 150 downloads per episode across audio platforms, plus a growing YouTube long-form audience.
+          </p>
+          <p>
+            That number is small on paper. The thing that matters is <strong>what those listeners do</strong>: they finish 70.7% of a 55-minute episode on Apple Podcasts — roughly double the industry average. They listen for 15 minutes and 19 seconds per play on Spotify. In Corvallis, they average <strong>eleven minutes per view</strong> — ten times the YouTube average.
+          </p>
+          <p>
+            If you're buying reach, we are the wrong podcast. If you're buying <strong>trust, completion, and a hyper-engaged regional audience who hears every word of your ad</strong>, keep reading.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION: Willamette Valley anchor (the killer stat) -->
+    <!-- ==================================================================== -->
+    <section class="py-20 md:py-28 bg-white">
+      <div class="max-w-6xl mx-auto px-6 md:px-12">
+        <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+          <div>
+            <span class="text-rust text-xs font-semibold tracking-widest uppercase">The Local Anchor</span>
+            <h2 class="serif text-4xl md:text-5xl font-bold text-navy mt-3 mb-6 leading-tight">
+              66% of our audio audience lives in Oregon.
+            </h2>
+            <p class="text-lg text-ink leading-relaxed mb-6">
+              Portland (1,086 plays) and Corvallis (964 plays) account for <strong>two-thirds of all Apple Podcasts listens</strong>. Add Salem and Eugene and the number pushes past 70%.
+            </p>
+            <p class="text-lg text-ink leading-relaxed">
+              For any Willamette Valley business — financial services, dental, wellness, retail, hospitality, real estate — this is a concentrated hometown audience you cannot reach as efficiently with any other channel.
+            </p>
+          </div>
+          <div class="bg-cream p-8 md:p-10 rounded-lg border-t-4 border-rust">
+            <div class="text-rust text-xs font-semibold tracking-widest uppercase mb-2">Corvallis specifically</div>
+            <div class="serif text-6xl md:text-7xl font-bold text-navy mb-2">11:07</div>
+            <div class="text-slate text-sm italic mb-5">average Corvallis listen per play</div>
+            <div class="w-12 h-[2px] bg-sky mb-5"></div>
+            <p class="text-ink leading-relaxed">
+              Our 156 unique Corvallis listeners on Apple Podcasts alone have logged <strong>179 hours of listening</strong> — more total watch time than Los Angeles, on a fraction of the plays.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION: Engagement quality (national pitch) -->
+    <!-- ==================================================================== -->
+    <section class="py-20 md:py-28 bg-navy text-white">
+      <div class="max-w-6xl mx-auto px-6 md:px-12">
+        <div class="text-center mb-14">
+          <span class="text-sky text-xs font-semibold tracking-widest uppercase">Engagement Quality</span>
+          <h2 class="serif text-4xl md:text-5xl font-bold mt-3 mb-5 leading-tight">
+            The numbers that actually matter.
+          </h2>
+          <p class="text-sky-light text-lg max-w-2xl mx-auto">At our size, retention matters more than reach. Every metric below is verifiable from platform analytics.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+          <div class="bg-navy-dark/50 backdrop-blur p-8 rounded-lg border-l-4 border-rust">
+            <div class="serif text-5xl md:text-6xl font-bold mb-3">70.7%</div>
+            <div class="text-sky text-xs font-semibold tracking-widest uppercase mb-3">Apple Completion Rate</div>
+            <p class="text-sky-light leading-relaxed">Listeners finish 70% of a ~55-minute episode. Industry average is 45–55%. A host-read in the middle actually gets heard.</p>
+          </div>
+          <div class="bg-navy-dark/50 backdrop-blur p-8 rounded-lg border-l-4 border-rust">
+            <div class="serif text-5xl md:text-6xl font-bold mb-3">15:19</div>
+            <div class="text-sky text-xs font-semibold tracking-widest uppercase mb-3">Avg Spotify Listen</div>
+            <p class="text-sky-light leading-relaxed">Over 15 minutes per play on Spotify. This isn't background noise — it's sustained, focused listening.</p>
+          </div>
+          <div class="bg-navy-dark/50 backdrop-blur p-8 rounded-lg border-l-4 border-rust">
+            <div class="serif text-5xl md:text-6xl font-bold mb-3">95%</div>
+            <div class="text-sky text-xs font-semibold tracking-widest uppercase mb-3">US Audience</div>
+            <p class="text-sky-light leading-relaxed">Blended Apple + Spotify geography. 97% of Apple plays and 92% of Spotify plays are in the United States.</p>
+          </div>
+          <div class="bg-navy-dark/50 backdrop-blur p-8 rounded-lg border-l-4 border-rust">
+            <div class="serif text-5xl md:text-6xl font-bold mb-3">13.6×</div>
+            <div class="text-sky text-xs font-semibold tracking-widest uppercase mb-3">Year-over-Year Growth</div>
+            <p class="text-sky-light leading-relaxed">Spotify plays grew from 17 in Mar 2025 to 232 in Mar 2026. March 2026 set a record on every platform.</p>
+          </div>
+        </div>
+
+        <!-- Mid-page CTA reinforcement -->
+        <div class="text-center mt-16">
+          <a href="#book" class="inline-block bg-sky text-navy-dark px-8 py-4 rounded-md font-bold hover:bg-white transition-colors">
+            Book a Discovery Call →
+          </a>
+          <p class="text-sky-light/60 text-sm mt-3">30 minutes. No pitch deck. Just a conversation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION: Content that connects (episode thumbnails + pattern insight) -->
+    <!-- ==================================================================== -->
+    <section class="py-20 md:py-28 bg-white">
+      <div class="max-w-6xl mx-auto px-6 md:px-12">
+        <div class="text-center mb-12">
+          <span class="text-rust text-xs font-semibold tracking-widest uppercase">Where Your Ad Will Live</span>
+          <h2 class="serif text-4xl md:text-5xl font-bold text-navy mt-3 mb-5 leading-tight">
+            Content that connects.
+          </h2>
+          <p class="text-slate text-lg">Top-performing episodes by unique Apple Podcasts listeners.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 mb-10">
+          <div>
+            <img src="/thumbnails/ep53.png" alt="Cardio vs Weight Lifting" class="w-full rounded-md" />
+            <div class="mt-3 font-semibold text-navy">Cardio vs Weight Lifting</div>
+            <div class="text-xs text-rust font-semibold tracking-wider mt-1">EP 53 · JAN 2026</div>
+          </div>
+          <div>
+            <img src="/thumbnails/ep52.png" alt="Exercise Snacks" class="w-full rounded-md" />
+            <div class="mt-3 font-semibold text-navy">Exercise Snacks</div>
+            <div class="text-xs text-rust font-semibold tracking-wider mt-1">EP 52 · MAR 2026</div>
+          </div>
+          <div>
+            <img src="/thumbnails/ep26.png" alt="Pelvic Floor Therapy" class="w-full rounded-md" />
+            <div class="mt-3 font-semibold text-navy">Pelvic Floor Therapy with Dr. Kerry Boysen</div>
+            <div class="text-xs text-rust font-semibold tracking-wider mt-1">EP 26 · OCT 2025 · 25 UNIQUE LISTENERS</div>
+          </div>
+        </div>
+
+        <div class="bg-cream border-l-4 border-sky p-6 md:p-8 rounded-r-lg">
+          <div class="text-rust text-xs font-semibold tracking-widest uppercase mb-3">The Content Pattern</div>
+          <p class="text-ink leading-relaxed text-lg">
+            Six of our top twelve audio episodes by unique listeners are women's health, movement, and recovery topics — yoga, pelvic floor, menopause (×2), motherhood &amp; strength, and stretching myths. <strong>Our engaged audio audience consistently shows up for thoughtful women's-health and midlife-movement content.</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION: Who we work with / who we don't (the disqualification) -->
+    <!-- ==================================================================== -->
+    <section class="py-20 md:py-28 bg-cream">
+      <div class="max-w-6xl mx-auto px-6 md:px-12">
+        <div class="text-center mb-12">
+          <span class="text-rust text-xs font-semibold tracking-widest uppercase">Honest Disqualification</span>
+          <h2 class="serif text-4xl md:text-5xl font-bold text-navy mt-3 mb-5 leading-tight">
+            Who this is for.
+          </h2>
+          <p class="text-slate text-lg max-w-2xl mx-auto">We don't take every sponsor. The ones we turn down make the ones we accept more valuable.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+          <!-- GOOD FIT -->
+          <div class="bg-white p-8 md:p-10 rounded-lg border-t-4 border-sky">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-full bg-sky/20 text-sky flex items-center justify-center font-bold">✓</div>
+              <h3 class="serif text-2xl font-bold text-navy">You're a good fit if…</h3>
+            </div>
+            <ul class="space-y-4 text-ink">
+              <li class="flex gap-3"><span class="text-sky font-bold">·</span><span>You sell a premium service or product in the <strong>Willamette Valley</strong> — dental, financial advising, real estate, wellness studios, hospitality, local retail.</span></li>
+              <li class="flex gap-3"><span class="text-sky font-bold">·</span><span>You're an <strong>evidence-based health or wellness brand</strong> — supplements with real clinical trials, medical devices, clinician-led services, women's midlife health.</span></li>
+              <li class="flex gap-3"><span class="text-sky font-bold">·</span><span>Your product benefits from <strong>explanation and trust</strong>, not price competition.</span></li>
+              <li class="flex gap-3"><span class="text-sky font-bold">·</span><span>You're thinking about this as a <strong>6-12 month relationship</strong>, not a one-off ad placement.</span></li>
+              <li class="flex gap-3"><span class="text-sky font-bold">·</span><span>You believe in <strong>long-form, trust-based marketing</strong> over impression-counting.</span></li>
+            </ul>
+          </div>
+
+          <!-- BAD FIT -->
+          <div class="bg-white p-8 md:p-10 rounded-lg border-t-4 border-rust">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-full bg-rust/20 text-rust flex items-center justify-center font-bold">✕</div>
+              <h3 class="serif text-2xl font-bold text-navy">We won't work with…</h3>
+            </div>
+            <ul class="space-y-4 text-ink">
+              <li class="flex gap-3"><span class="text-rust font-bold">·</span><span>Supplement brands making <strong>therapeutic claims</strong> without evidence or third-party testing.</span></li>
+              <li class="flex gap-3"><span class="text-rust font-bold">·</span><span><strong>Multilevel marketing</strong> or downline-recruitment structures.</span></li>
+              <li class="flex gap-3"><span class="text-rust font-bold">·</span><span>Products that require <strong>dismissing conventional medicine</strong> to sell.</span></li>
+              <li class="flex gap-3"><span class="text-rust font-bold">·</span><span>Wellness fads, detox protocols, or anything positioned as a "cure."</span></li>
+              <li class="flex gap-3"><span class="text-rust font-bold">·</span><span>Anyone expecting us to read <strong>a script we don't believe</strong>. We reserve editorial control on every ad.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION: Partnership packages -->
+    <!-- ==================================================================== -->
+    <section class="py-20 md:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="text-center mb-14">
+          <span class="text-rust text-xs font-semibold tracking-widest uppercase">Partnership Packages</span>
+          <h2 class="serif text-4xl md:text-5xl font-bold text-navy mt-3 mb-5 leading-tight">
+            Built for the long-term relationship.
+          </h2>
+          <p class="text-slate text-lg max-w-2xl mx-auto">All packages include 4 episodes per month. Annual commitments discounted 10%.</p>
+        </div>
+
+        <div class="grid md:grid-cols-4 gap-5">
+          <!-- Starter -->
+          <div class="bg-cream rounded-lg p-7 border-t-4 border-slate/30 flex flex-col">
+            <div class="text-xs font-semibold tracking-widest uppercase text-slate mb-2">Starter</div>
+            <div class="serif text-4xl font-bold text-navy mb-1">$600</div>
+            <div class="text-slate text-sm italic mb-5">/ month</div>
+            <div class="w-12 h-[2px] bg-mist mb-5"></div>
+            <ul class="space-y-3 text-sm text-ink flex-grow">
+              <li class="flex gap-2"><span class="text-slate font-bold mt-1">•</span>4× mid-roll host-reads</li>
+              <li class="flex gap-2"><span class="text-slate font-bold mt-1">•</span>Show-note link (YT + Spotify)</li>
+              <li class="flex gap-2"><span class="text-slate font-bold mt-1">•</span>Monthly performance report</li>
+              <li class="flex gap-2"><span class="text-slate font-bold mt-1">•</span>Promo-code tracking</li>
+            </ul>
+          </div>
+
+          <!-- Growth - highlighted as MOST POPULAR -->
+          <div class="bg-sky rounded-lg p-7 border-t-4 border-sky text-white flex flex-col relative shadow-xl md:-mt-2">
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-rust text-white px-4 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase whitespace-nowrap">★ Most Popular</div>
+            <div class="text-xs font-semibold tracking-widest uppercase opacity-90 mb-2">Growth</div>
+            <div class="serif text-4xl font-bold mb-1">$1,200</div>
+            <div class="text-sky-light text-sm italic mb-5">/ month</div>
+            <div class="w-12 h-[2px] bg-white/40 mb-5"></div>
+            <ul class="space-y-3 text-sm flex-grow">
+              <li class="flex gap-2"><span class="font-bold mt-1">•</span>4× pre + mid host-reads</li>
+              <li class="flex gap-2"><span class="font-bold mt-1">•</span>Website sponsor listing</li>
+              <li class="flex gap-2"><span class="font-bold mt-1">•</span>1× TikTok or Instagram post</li>
+              <li class="flex gap-2"><span class="font-bold mt-1">•</span>@bodyofhealth shoutout</li>
+              <li class="flex gap-2"><span class="font-bold mt-1">•</span>Monthly reporting</li>
+            </ul>
+          </div>
+
+          <!-- Authority -->
+          <div class="bg-cream rounded-lg p-7 border-t-4 border-rust flex flex-col">
+            <div class="text-xs font-semibold tracking-widest uppercase text-rust mb-2">Authority</div>
+            <div class="serif text-4xl font-bold text-navy mb-1">$2,000</div>
+            <div class="text-slate text-sm italic mb-5">/ month</div>
+            <div class="w-12 h-[2px] bg-mist mb-5"></div>
+            <ul class="space-y-3 text-sm text-ink flex-grow">
+              <li class="flex gap-2"><span class="text-rust font-bold mt-1">•</span>Full episode sponsorship</li>
+              <li class="flex gap-2"><span class="text-rust font-bold mt-1">•</span>2× social posts</li>
+              <li class="flex gap-2"><span class="text-rust font-bold mt-1">•</span>Dedicated TikTok review</li>
+              <li class="flex gap-2"><span class="text-rust font-bold mt-1">•</span>Blog / show-notes feature</li>
+              <li class="flex gap-2"><span class="text-rust font-bold mt-1">•</span>Quarterly strategy call</li>
+            </ul>
+          </div>
+
+          <!-- WV Exclusive -->
+          <div class="bg-navy text-white rounded-lg p-7 border-t-4 border-navy flex flex-col">
+            <div class="text-xs font-semibold tracking-widest uppercase text-sky mb-2">WV Exclusive</div>
+            <div class="serif text-4xl font-bold mb-1">$2,500+</div>
+            <div class="text-sky-light text-sm italic mb-5">/ month</div>
+            <div class="w-12 h-[2px] bg-white/30 mb-5"></div>
+            <ul class="space-y-3 text-sm flex-grow">
+              <li class="flex gap-2"><span class="text-sky font-bold mt-1">•</span>Everything in Authority</li>
+              <li class="flex gap-2"><span class="text-sky font-bold mt-1">•</span>Category exclusivity</li>
+              <li class="flex gap-2"><span class="text-sky font-bold mt-1">•</span>Willamette Valley focus</li>
+              <li class="flex gap-2"><span class="text-sky font-bold mt-1">•</span>Guest-appearance consideration</li>
+              <li class="flex gap-2"><span class="text-sky font-bold mt-1">•</span>90-day minimum term</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="text-center text-slate text-sm italic mt-8">Custom builds quoted separately. Affiliate commissions layered on any package.</p>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION: How it works (process) -->
+    <!-- ==================================================================== -->
+    <section class="py-20 md:py-28 bg-cream">
+      <div class="max-w-5xl mx-auto px-6 md:px-12">
+        <div class="text-center mb-14">
+          <span class="text-rust text-xs font-semibold tracking-widest uppercase">How It Works</span>
+          <h2 class="serif text-4xl md:text-5xl font-bold text-navy mt-3 mb-5 leading-tight">
+            First call to first campaign in 2–3 weeks.
+          </h2>
+        </div>
+
+        <div class="space-y-5">
+          <div class="flex gap-5 items-start">
+            <div class="shrink-0 w-14 h-14 rounded-full bg-navy text-white flex items-center justify-center serif text-xl font-bold">01</div>
+            <div>
+              <h3 class="serif text-xl font-bold text-navy mb-2">Discovery call (30 min)</h3>
+              <p class="text-ink leading-relaxed">We learn your product, your positioning, and what you actually want to accomplish. If it's not something we'd recommend to our patients, we say so.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 items-start">
+            <div class="shrink-0 w-14 h-14 rounded-full bg-navy text-white flex items-center justify-center serif text-xl font-bold">02</div>
+            <div>
+              <h3 class="serif text-xl font-bold text-navy mb-2">Campaign brief &amp; script</h3>
+              <p class="text-ink leading-relaxed">You share product details, promo code, vanity URL, and exclusions. We translate into our voice. You approve every script before we record.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 items-start">
+            <div class="shrink-0 w-14 h-14 rounded-full bg-rust text-white flex items-center justify-center serif text-xl font-bold">03</div>
+            <div>
+              <h3 class="serif text-xl font-bold text-navy mb-2">Contract &amp; invoice</h3>
+              <p class="text-ink leading-relaxed">Simple SOW via HelloSign. 50% deposit books the flight. Net-15 on the balance. Paid via Stripe or ACH.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 items-start">
+            <div class="shrink-0 w-14 h-14 rounded-full bg-navy text-white flex items-center justify-center serif text-xl font-bold">04</div>
+            <div>
+              <h3 class="serif text-xl font-bold text-navy mb-2">Campaign flight</h3>
+              <p class="text-ink leading-relaxed">Host-reads ship in 4 consecutive episodes. Monthly social post goes live. Tracking is active from day one. You get a midpoint check-in.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 items-start">
+            <div class="shrink-0 w-14 h-14 rounded-full bg-navy text-white flex items-center justify-center serif text-xl font-bold">05</div>
+            <div>
+              <h3 class="serif text-xl font-bold text-navy mb-2">Renewal conversation</h3>
+              <p class="text-ink leading-relaxed">We review code redemptions, URL clicks, and what we both learned. Most sponsors renew on a longer term at rates they help shape.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION: FAQ (objection pre-handling) -->
+    <!-- ==================================================================== -->
+    <section class="py-20 md:py-28 bg-white">
+      <div class="max-w-4xl mx-auto px-6 md:px-12">
+        <div class="text-center mb-14">
+          <span class="text-rust text-xs font-semibold tracking-widest uppercase">Real Answers</span>
+          <h2 class="serif text-4xl md:text-5xl font-bold text-navy mt-3 mb-5 leading-tight">
+            The objections, handled.
+          </h2>
+        </div>
+
+        <div class="space-y-4">
+          <details class="bg-cream rounded-lg p-6 group">
+            <summary class="flex justify-between items-start cursor-pointer font-bold text-navy text-lg list-none">
+              <span>Your audience is small. Why not spend this on Facebook ads?</span>
+              <span class="text-rust text-2xl leading-none shrink-0 ml-4 group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-4 text-ink leading-relaxed">Because your Facebook ad gets scrolled past in 1.2 seconds by a disengaged audience. Our host-reads get finished by a 70.7%-completion-rate audience who trusts the hosts delivering them. Different products at different price points. If you're chasing CPM, go to Meta. If you're building brand trust in a specific audience, that's us.</p>
+          </details>
+
+          <details class="bg-cream rounded-lg p-6 group">
+            <summary class="flex justify-between items-start cursor-pointer font-bold text-navy text-lg list-none">
+              <span>How do I measure whether this is working?</span>
+              <span class="text-rust text-2xl leading-none shrink-0 ml-4 group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-4 text-ink leading-relaxed">Every sponsor gets a unique promo code, a vanity URL with UTM tracking, and a monthly performance report covering episode downloads in your flight window, code redemptions, URL click-through, and social post engagement. You'll know within the first month whether the math works.</p>
+          </details>
+
+          <details class="bg-cream rounded-lg p-6 group">
+            <summary class="flex justify-between items-start cursor-pointer font-bold text-navy text-lg list-none">
+              <span>What's the minimum commitment?</span>
+              <span class="text-rust text-2xl leading-none shrink-0 ml-4 group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-4 text-ink leading-relaxed">30 days on Starter and Growth. 90 days on Authority and WV Exclusive. Podcast sponsorship needs time to compound — we've never seen a sponsor learn anything useful about fit in less than 4 episodes.</p>
+          </details>
+
+          <details class="bg-cream rounded-lg p-6 group">
+            <summary class="flex justify-between items-start cursor-pointer font-bold text-navy text-lg list-none">
+              <span>Will you say anything we ask you to say?</span>
+              <span class="text-rust text-2xl leading-none shrink-0 ml-4 group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-4 text-ink leading-relaxed">No. We maintain editorial control on every ad we read. If your claim isn't supported by the evidence we know, we'll ask you to soften it, rephrase it, or remove it. This is why sponsor-reads from PTCH carry the credibility they do — the audience knows we won't read something we don't believe.</p>
+          </details>
+
+          <details class="bg-cream rounded-lg p-6 group">
+            <summary class="flex justify-between items-start cursor-pointer font-bold text-navy text-lg list-none">
+              <span>Can we get category exclusivity?</span>
+              <span class="text-rust text-2xl leading-none shrink-0 ml-4 group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-4 text-ink leading-relaxed">Yes, at the WV Exclusive tier. For one business per category (e.g., one financial advisor, one dentist, one supplement brand), we'll decline any competing sponsor for the duration of your term.</p>
+          </details>
+
+          <details class="bg-cream rounded-lg p-6 group">
+            <summary class="flex justify-between items-start cursor-pointer font-bold text-navy text-lg list-none">
+              <span>How soon can we start?</span>
+              <span class="text-rust text-2xl leading-none shrink-0 ml-4 group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-4 text-ink leading-relaxed">2–3 weeks from discovery call to first host-read. One week for brief and script approval. One week for contract and invoicing. Episodes record 1–2 weeks ahead of publication.</p>
+          </details>
+
+          <details class="bg-cream rounded-lg p-6 group">
+            <summary class="flex justify-between items-start cursor-pointer font-bold text-navy text-lg list-none">
+              <span>Do you work with guests as well as sponsors?</span>
+              <span class="text-rust text-2xl leading-none shrink-0 ml-4 group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-4 text-ink leading-relaxed">Yes — sponsors at the Authority tier or higher are considered for guest appearances when the topic fits. A full-length conversation builds trust in a way no ad-read can. We'll tell you honestly whether your expertise is the right fit for an episode.</p>
+          </details>
+
+          <details class="bg-cream rounded-lg p-6 group">
+            <summary class="flex justify-between items-start cursor-pointer font-bold text-navy text-lg list-none">
+              <span>What if it's not working after 30 days?</span>
+              <span class="text-rust text-2xl leading-none shrink-0 ml-4 group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-4 text-ink leading-relaxed">We do an honest review, adjust the script or placement, and you decide whether to continue. We'd rather end a sponsorship that's not working than keep billing for one that isn't. Reputation compounds. Bad fits don't.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION: FINAL CTA (the big one) -->
+    <!-- ==================================================================== -->
+    <section id="book" class="py-20 md:py-28 bg-navy text-white">
+      <div class="max-w-5xl mx-auto px-6 md:px-12 text-center">
+        <span class="text-sky text-xs font-semibold tracking-widest uppercase">Next Step</span>
+        <h2 class="serif text-5xl md:text-6xl font-bold mt-4 mb-6 leading-tight">
+          Let's build<br/>
+          <span class="italic text-sky">something honest.</span>
+        </h2>
+        <p class="text-sky-light text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+          30 minutes. No pitch deck. Just a conversation about your product and whether we're a fit. If we're not, we'll recommend someone who is.
+        </p>
+
+        {hasCalendly ? (
+          <div>
+            <!-- SavvyCal official inline embed -->
+            <div class="bg-white rounded-lg p-4 md:p-6 max-w-4xl mx-auto shadow-2xl" style="min-height: 600px;">
+              <div data-savvycal-embed data-url="https://savvycal.com/ptchpodcast" style="width: 100%; height: 100%; min-height: 580px;"></div>
+              <script is:inline async src="https://embed.savvycal.com/v1/embed.js"></script>
+              <noscript>
+                <p class="text-navy text-center py-20">Enable JavaScript to see the scheduler, or <a href="https://savvycal.com/ptchpodcast" class="text-sky underline">book directly on SavvyCal</a>.</p>
+              </noscript>
+            </div>
+
+            <!-- Always-visible fallback button below -->
+            <div class="mt-8">
+              <a href={site.calendlyUrl} target="_blank" rel="noopener" class="inline-block bg-sky text-navy-dark px-10 py-5 rounded-md font-bold text-lg hover:bg-white transition-colors shadow-lg">
+                Or open SavvyCal in a new tab →
+              </a>
+              <p class="text-sky-light/70 text-sm mt-4">
+                Prefer email? <a href={`mailto:${site.contactEmail}?subject=Sponsorship Discovery Call Request`} class="underline hover:text-white">{site.contactEmail}</a>
+              </p>
+            </div>
+          </div>
+        ) : (
+          <div class="max-w-xl mx-auto">
+            <a href={`mailto:${site.contactEmail}?subject=Sponsorship Discovery Call Request`} class="inline-block bg-sky text-navy-dark px-10 py-5 rounded-md font-bold text-lg hover:bg-white transition-colors">
+              Request a Discovery Call →
+            </a>
+            <p class="text-sky-light/70 text-sm mt-4">
+              Or email directly: <a href={`mailto:${site.contactEmail}`} class="underline hover:text-white">{site.contactEmail}</a>
+            </p>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION: Media kit download (secondary conversion path) -->
+    <!-- ==================================================================== -->
+    <section id="media-kit" class="py-16 md:py-20 bg-cream border-t border-mist">
+      <div class="max-w-3xl mx-auto px-6 md:px-12 text-center">
+        <span class="text-rust text-xs font-semibold tracking-widest uppercase">Not Ready to Book?</span>
+        <h3 class="serif text-3xl md:text-4xl font-bold text-navy mt-3 mb-4 leading-tight">
+          Take the media kit with you.
+        </h3>
+        <p class="text-ink text-lg leading-relaxed mb-8">
+          The full 10-slide deck — hosts, audience data, pricing, process. Share it with your team. Come back when you're ready.
+        </p>
+
+        <form action={site.formspreeEndpoint} method="POST" class="flex flex-col sm:flex-row items-stretch gap-3 max-w-xl mx-auto">
+          <input
+            type="email"
+            name="email"
+            placeholder="your@email.com"
+            required
+            class="flex-grow px-5 py-3 rounded-md border border-mist bg-white focus:outline-none focus:border-sky"
+          />
+          <input type="hidden" name="_subject" value="PTCH Media Kit Download" />
+          <input type="hidden" name="_redirect" value="/media-kit/PTCH-MediaKit-2026.pptx" />
+          <button type="submit" class="bg-navy text-white px-8 py-3 rounded-md font-bold hover:bg-navy-dark transition-colors whitespace-nowrap">
+            Send Me the Kit →
+          </button>
+        </form>
+        <p class="text-slate text-xs mt-4 italic">We'll email you the media kit and add you to our (very occasional) sponsor updates list. Unsubscribe any time.</p>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- FOOTER -->
+    <!-- ==================================================================== -->
+    <footer class="bg-navy-dark text-sky-light/70 py-10">
+      <div class="max-w-6xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-3">
+          <img src="/logo.png" alt="PTCH" class="h-8 w-8" />
+          <span class="text-sm">© 2026 The PTCH Podcast. Corvallis, Oregon.</span>
+        </div>
+        <div class="flex items-center gap-6 text-sm">
+          <a href="https://ptchpodcast.com" class="hover:text-white transition-colors">ptchpodcast.com</a>
+          <a href={`mailto:${site.contactEmail}`} class="hover:text-white transition-colors">{site.contactEmail}</a>
+        </div>
+      </div>
+    </footer>
+
+  </body>
+</html>
